@@ -1,0 +1,100 @@
+create database BDMuseuTrezeMaio;
+
+show databases;
+use BDMuseuTrezeMaio;
+
+-- ==========================================
+-- 1. Tabela de Usuários
+-- ==========================================
+create table usuario (
+    id int auto_increment primary key,
+    nome varchar(100) not null,
+    email varchar(120) not null unique,
+    senha varchar(255) not null,
+    perfil varchar(20) not null,
+    ativo boolean not null default true
+);
+
+show tables;
+desc usuario;
+
+-- Carga inicial de usuários (senha de teste '123456' armazenada em hash SHA-256)
+insert into usuario (nome, email, senha, perfil, ativo)
+values ("Administrador Museu", "admin@museutrezedemaio.org.br", "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "ADMINISTRADOR", true),
+       ("Equipe Editorial", "editor@museutrezedemaio.org.br", "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "EDITOR", true),
+       ("Comunidade Leitora", "leitor@museutrezedemaio.org.br", "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "LEITOR", true);
+
+select * from usuario;
+
+-- ==========================================
+-- 2. Tabela de Categorias
+-- ==========================================
+create table categoria (
+    id int auto_increment primary key,
+    nome varchar(60) not null unique,
+    descricao varchar(200)
+);
+
+show tables;
+desc categoria;
+
+insert into categoria (nome, descricao)
+values ("Exposições", "Mostras permanentes e temporárias do Museu Treze de Maio"),
+       ("Eventos", "Datas comemorativas, rodas de conversa e apresentações culturais"),
+       ("Acervo", "Novas aquisições, restauros e catalogação histórica"),
+       ("Comunidade", "Atividades e parcerias com a comunidade negra santa-mariense"),
+       ("Oficinas", "Cursos, workshops e atividades educativas");
+
+select * from categoria;
+
+-- ==========================================
+-- 3. Tabela de Notícias
+-- ==========================================
+create table noticia (
+    id int auto_increment primary key,
+    titulo varchar(150) not null,
+    resumo varchar(300) not null,
+    texto text not null,
+    imagem_capa varchar(255),
+    situacao varchar(20) not null,
+    destaque boolean not null default false,
+    data_publicacao datetime,
+    id_categoria int not null,
+    id_autor int not null,
+    foreign key (id_categoria) references categoria(id),
+    foreign key (id_autor) references usuario(id)
+);
+
+show tables;
+desc noticia;
+
+insert into noticia (titulo, resumo, texto, imagem_capa, situacao, destaque, data_publicacao, id_categoria, id_autor)
+values ("Exposição Memórias Negras abre nova temporada",
+        "Mostra reúne fotografias e documentos históricos do Clube Treze de Maio.",
+        "O Museu Treze de Maio convida a comunidade e pesquisadores para a abertura da nova temporada da exposição Memórias Negras de Santa Maria.",
+        "/imagens/exposicao.png",
+        "PUBLICADA",
+        true,
+        "2026-11-20 10:00:00",
+        1,
+        2),
+       ("Oficina de Percussão Afro-Brasileira",
+        "Atividade gratuita aberta à comunidade aos sábados.",
+        "Estão abertas as inscrições para a oficina de percussão e ritmos afro-brasileiros no espaço cultural do museu.",
+        "/imagens/oficina.png",
+        "PUBLICADA",
+        false,
+        "2026-11-25 14:30:00",
+        5,
+        2),
+       ("Programação da Semana da Consciência Negra",
+        "Rascunho da grade de palestras e visitas mediadas.",
+        "Texto em elaboração pela equipe editorial do museu.",
+        null,
+        "RASCUNHO",
+        false,
+        null,
+        2,
+        2);
+
+select * from noticia;
