@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="960.0" prefHeight="640.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.museu.museutrezemaio.controller.NoticiaCrudController">
+    <top>
+        <ToolBar>
+            <Button text="Nova Notícia" onAction="#onNovo"/>
+            <Button text="Salvar" onAction="#onSalvar"/>
+            <Button text="Excluir" onAction="#onExcluir"/>
+            <Separator/>
+            <Button text="Voltar ao Feed" onAction="#onVoltarFeed"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <TableView fx:id="tableNoticias" prefHeight="240.0">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50.0"/>
+                <TableColumn fx:id="colTitulo" text="Título" prefWidth="330.0"/>
+                <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="140.0"/>
+                <TableColumn fx:id="colSituacao" text="Situação" prefWidth="120.0"/>
+                <TableColumn fx:id="colDestaque" text="Destaque" prefWidth="90.0"/>
+                <TableColumn fx:id="colData" text="Publicação" prefWidth="160.0"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <GridPane hgap="10.0" vgap="8.0">
+            <padding>
+                <Insets top="12.0" right="12.0" bottom="12.0" left="12.0"/>
+            </padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+            </columnConstraints>
+
+            <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtId" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Categoria:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbCategoria" prefWidth="280.0" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="Título:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTitulo" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+            <Label text="Resumo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtResumo" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+            <Label text="Situação:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbSituacao" prefWidth="200.0" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Imagem Capa:" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtImagemCapa" promptText="/imagens/exposicao.png ou URL" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+            <CheckBox fx:id="chkDestaque" text="Exibir como Destaque no topo do Feed"
+                      GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+            <Label text="Texto Completo:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <TextArea fx:id="txtTexto" prefRowCount="4" wrapText="true"
+                      GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+        </GridPane>
+    </bottom>
+</BorderPane>
